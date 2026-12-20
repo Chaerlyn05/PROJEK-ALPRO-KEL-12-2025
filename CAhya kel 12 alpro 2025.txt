@@ -97,6 +97,7 @@ void viewReservations() {
                     break;
                 case 4:
                     printf("Baso Urat\n");
+                    break;
                 default:
                     printf("\nMakanan Berhasil Dipesan\n");
             }
