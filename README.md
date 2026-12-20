@@ -1,114 +1,63 @@
 # PROJEK-ALPRO-KEL-12-2025
 
+Program **CLI Antrian Makanan Cepat Saji** dalam bahasa **C**, dibuat untuk tugas kelompok 12 mata kuliah Algoritma & Pemrograman (2025).
 
+## Features
 
+- Tambah reservasi/antrian pelanggan (`addReservation`) dengan `struct Reservation` (maksimal `MAX_RESERVATIONS = 100`).
+- Penomoran antrian otomatis (`next_antrian_number`).
+- Pilihan menu makanan:
+  1. Mie Ayam
+  2. Mie Yamin
+  3. Mie Baso
+  4. Baso Urat
+- Tampilkan daftar antrian & pesanan saat ini (`viewReservations`).
 
+## Tech Stack
 
+- Bahasa **C** (`<stdio.h>`, `<string.h>`)
+- Compiler: GCC / Clang / MinGW
 
+## How to Compile & Run
 
-#include <stdio.h>
-#include <string.h>
-#define MAX_RESERVATIONS 100
+Kode sumber C saat ini tersimpan di dalam file `CAhya kel 12 alpro 2025.txt`. Untuk mengompilasinya:
 
-typedef struct {
-    char name[50];
-    int Customer;
-    int nomor_antrian;
-    int ordered_food;  
-} Reservation;
+1. Salin kode ke file berekstensi `.c` (misalnya `antrian.c`):
+   ```bash
+   # Windows PowerShell
+   Copy-Item "CAhya kel 12 alpro 2025.txt" antrian.c
 
-Reservation reservations[MAX_RESERVATIONS];
-int reservation_count = 0;
-int next_antrian_number = 1;
+   # Linux / macOS / Git Bash
+   cp "CAhya kel 12 alpro 2025.txt" antrian.c
+   ```
+2. Compile dengan GCC:
+   ```bash
+   gcc antrian.c -o antrian
+   ```
+3. Jalankan program:
+   ```bash
+   # Windows
+   .\antrian.exe
 
-void addReservation(char name[], int people, int food_order);
-void viewReservations();
+   # Linux / macOS
+   ./antrian
+   ```
 
-int main() {
-    int choice;
-    char name[50];
-    int Customer;
-    int Pesan;
-    
-    do {
-        printf("\n<<<-----Antrian Makanan Cepat Saji----->>>\n");
-        printf("\n1. Antrian Customer\n");
-        printf("2. Menu\n");
-        printf("3. Pesanan Selesai\n");
-        printf("\nSilahkan dipilih: ");
-        scanf("%d", &choice);
+## Project Structure
 
-        switch (choice) {
-            case 1:
-                printf("\nNama Customer: ");
-                scanf("%s", name);
-                printf("Nomor antrian: ");
-                scanf("%d", &Customer);
-                printf("\nPilih Makanan:\n");
-                printf("1. Mie Ayam\n");
-                printf("2. Mie Yamin\n");
-                printf("3. Mie Baso\n");
-                printf("4. Baso Urat\n");
-                printf("Pesan Apa: ");
-                scanf("%d", &Pesan);
-                addReservation(name, Customer, Pesan);
-                break;
-            case 2:
-                printf("Menu Makanan:\n");
-                printf("1. Mie Ayam\n");
-                printf("2. Mie Yamin\n");
-                printf("3. Mie Baso\n");
-                printf("4. Baso Urat\n");
-                break;
-            case 3:
-                viewReservations();
-                break;
-            default:
-                printf("Invalid choice! Please try again.\n");
-        }
-    } while (choice != 3);
+```text
+PROJEK-ALPRO-KEL-12-2025/
+├── CAhya kel 12 alpro 2025.txt   # Kode sumber C program antrian
+└── README.md
+```
 
-    return 0;
-}
+## Screenshots / Sample Output
 
-void addReservation(char name[], int people, int food_order) {
-    if (reservation_count < MAX_RESERVATIONS) {
-        strcpy(reservations[reservation_count].name, name);
-        reservations[reservation_count].Customer = people;
-        reservations[reservation_count].nomor_antrian = next_antrian_number++;
-        reservations[reservation_count].ordered_food = food_order;  
-        reservation_count++;
-        printf("\nPelanggan berhasil ditambahkan ke antrean!\n");
-    } else {
-        printf("Tidak dapat menambahkan pelanggan. Antriannya penuh.\n");
-    }
-}
+<!-- TODO: tambahkan screenshot atau contoh output terminal saat program dijalankan -->
+_TODO: screenshot/contoh output belum ditambahkan._
 
-void viewReservations() {
-    if (reservation_count == 0) {
-        printf("No customers in the queue.\n");
-    } else {
-        printf("\nAntrian saat ini:\n");
-        for (int i = 0; i < reservation_count; i++) {
-            printf("%d. Name: %s\nCustomer: %d\nAntrian: %d\n", 
-                   i + 1, reservations[i].name, reservations[i].Customer, reservations[i].nomor_antrian);
-            printf("Makanan Yang di Pesan: ");
-            switch (reservations[i].ordered_food) {
-                case 1:
-                    printf("Mie Ayam\n");
-                    break;
-                case 2:
-                    printf("Mie Yamin\n");
-                    break;
-                case 3:
-                    printf("Mie Baso\n");
-                    break;
-                case 4:
-                    printf("Baso Urat\n");
-                default:
-                    printf("\nMakanan Berhasil Dipesan\n");
-            }
-            printf("\n");
-        }
-    }
-}
+## Status & Notes
+
+- Status: arsip tugas kelompok Algoritma & Pemrograman 2025.
+- **Catatan kode yang ditemukan:** di `viewReservations()`, `case 4:` (Baso Urat) belum memiliki `break;` sehingga ikut mengeksekusi cabang `default:`.
+- File kode asli `CAhya kel 12 alpro 2025.txt` dipertahankan agar tidak mengubah riwayat tugas kelompok.

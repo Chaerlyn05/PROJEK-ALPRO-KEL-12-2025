@@ -1,0 +1,13 @@
+# .gitignore for C projects
+*.o
+*.obj
+*.exe
+*.out
+*.app
+a.out
+build/
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
